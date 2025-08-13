@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    <title>Flowline - Professional Task Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>⚡ Flowline</h1>
+                <p>Professional Task Management & Workflow Optimization</p>
+                <div class="header-credit">
+                    <span class="credit-text">⚡ Prod by Tahamis</span>
+                </div>
+                <div class="header-actions">
+                    <button id="export-btn" class="action-btn" title="Verileri dışa aktar">
+                        📤 Dışa Aktar
+                    </button>
+                    <button id="import-btn" class="action-btn" title="Verileri içe aktar">
+                        📥 İçe Aktar
+                    </button>
+                    <button id="clear-btn" class="action-btn danger" title="Tüm verileri temizle">
+                        🗑️ Temizle
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="kanban-board">
+            <!-- Yapılacaklar Kolonu -->
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h2>📝 Yapılacaklar</h2>
+                    <span class="task-count">0</span>
+                </div>
+                
+                <div class="add-task">
+                    <input type="text" class="task-input" placeholder="Yeni görev ekle... (Ctrl+N)">
+                    <button class="add-btn" data-column="todo">+</button>
+                </div>
+                
+                <div class="task-list" data-status="todo">
+                    <!-- Görevler buraya eklenecek -->
+                </div>
+            </div>
+
+            <!-- Devam Edenler Kolonu -->
+            <div class="column" data-status="in-progress">
+                <div class="column-header">
+                    <h2>🔄 Devam Edenler</h2>
+                    <span class="task-count">0</span>
+                </div>
+                
+                <div class="add-task">
+                    <input type="text" class="task-input" placeholder="Yeni görev ekle...">
+                    <button class="add-btn" data-column="in-progress">+</button>
+                </div>
+                
+                <div class="task-list" data-status="in-progress">
+                    <!-- Görevler buraya eklenecek -->
+                </div>
+            </div>
+
+            <!-- Tamamlananlar Kolonu -->
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h2>✅ Tamamlananlar</h2>
+                    <span class="task-count">0</span>
+                </div>
+                
+                <div class="add-task">
+                    <input type="text" class="task-input" placeholder="Yeni görev ekle...">
+                    <button class="add-btn" data-column="done">+</button>
+                </div>
+                
+                <div class="task-list" data-status="done">
+                    <!-- Görevler buraya eklenecek -->
+                </div>
+            </div>
+        </main>
+
+        <!-- İstatistikler -->
+        <footer class="footer">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Toplam Görev:</span>
+                    <span class="stat-value" id="total-tasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tamamlanan:</span>
+                    <span class="stat-value" id="completed-tasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tamamlanma Oranı:</span>
+                    <span class="stat-value" id="completion-rate">0%</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal'lar -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Onay</h3>
+            <p id="confirm-message">Bu işlemi gerçekleştirmek istediğinizden emin misiniz?</p>
+            <div class="modal-actions">
+                <button id="confirm-yes" class="btn btn-danger">Evet</button>
+                <button id="confirm-no" class="btn btn-secondary">Hayır</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
